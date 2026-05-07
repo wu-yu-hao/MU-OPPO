@@ -82,7 +82,7 @@ manually under `$MU_OPPO_DATA_DIR/`:
 ## 5. Quick start
 
 ```bash
-# Sanity check (~8 min on a 4090): m=4 sets, 5 warm-up epochs, CCPE only
+# Sanity check: m=4 sets, 5 warm-up epochs, CCPE only
 python MOS_framework.py --dataset MNIST --sets_number 4 --warmup 5 \
     --Class_Prior_Estimated_module MPE --Framework CCPE
 ```
@@ -110,7 +110,7 @@ configuration knobs map one-to-one to paper notation:
 | `--use_true_prior`                         | `True` / `False`  (Tables 3/4 `MOS-T` upper bound)  | `False`      |
 | `--sets_sizes_generation`                  | `uniform` / `random_1` / `random_2`  (Table 8)      | `uniform`    |
 
-### 6.1 Tables 2, 3, 4 - main MOS framework
+### Tables 2, 3, 4 - main MOS framework
 
 A single representative cell (MNIST, Small-Loss + standard MPE + Um-SSC, ECCPE with gamma=4):
 
@@ -124,34 +124,6 @@ python MOS_framework.py --dataset MNIST --sets_number 10 \
 
 To fill the full 3 (CEC) x 4 (CPE) x 2 (BCT) x 4 (datasets) grid, loop over flags. Repeat
 each cell with 5 different `--seed` values to recover the std reported in the paper.
-
-### 6.2 Tables 5, 6 - baseline comparison
-
-`MOS-C` (CCPE only), `MOS-E` (full ECCPE) and `MOS-T` (true priors upper bound) are
-selected via `--Framework` and `--use_true_prior`:
-
-```bash
-# MOS-T (upper bound, uses ground-truth class priors)
-python MOS_framework.py --dataset MNIST --use_true_prior True
-
-# MOS-C (CCPE only, our paper's contribution)
-python MOS_framework.py --dataset MNIST --Framework CCPE \
-    --Class_Prior_Estimated_module Re_MPE_our
-
-# MOS-E (full ECCPE, our paper's flagship result)
-python MOS_framework.py --dataset MNIST --Framework ECCPE \
-    --Class_Prior_Estimated_module Re_MPE_our --ECCPE_pair_num 4
-```
-
-The other rows of Tables 5/6 (MOS-(MPE), MOS-(BBE), etc.) come from swapping
-`--Class_Prior_Estimated_module`.
-
-### 6.3 Table 8 - set-size variation
-
-```bash
-python MOS_framework.py --dataset MNIST --sets_sizes_generation random_1 --tau 0.6
-python MOS_framework.py --dataset MNIST --sets_sizes_generation random_2
-```
 
 ---
 
