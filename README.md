@@ -87,14 +87,12 @@ python MOS_framework.py --dataset MNIST --sets_number 4 --warmup 5 \
     --Class_Prior_Estimated_module MPE --Framework CCPE
 ```
 
-Expected output: `Test accuracy` between 0.95 and 0.97.
-
 ---
 
 ## 6. Reproducing the main paper Tables
 
 All numbers come from a single entry point: **`MOS_framework.py`**. Each invocation prints
-both `Estimation error` (for Table 2) and `Test accuracy` (for Tables 3 / 4 / 6). The
+both `Estimation error` and `Test accuracy`. The
 configuration knobs map one-to-one to paper notation:
 
 | Flag                                       | Choices                                             | Default      |
