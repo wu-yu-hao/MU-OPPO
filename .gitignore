@@ -1,0 +1,46 @@
+# Datasets (downloaded automatically by torchvision)
+data/
+*.tar.gz
+
+# Experiment outputs
+scalability_results/
+prior_gap_results/
+robustness_results/
+epoch_curve_results/
+set_number_results/
+*.json
+*.log
+*.npy
+
+# Figures (regenerated from JSON)
+*.pdf
+*.png
+*.svg
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+.env
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+
+
+# Local scripts (not part of public release)
+scripts/
+
+# Local verification (not part of public release)
+verify_results/
+verify_paper.sh
+verify_full.sh
+verify_summary.py
+verify_full_summary.py

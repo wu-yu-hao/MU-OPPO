@@ -1,0 +1,30 @@
+# Tested: Python 3.10/3.11 + CUDA 11.8 on RTX 4090.
+#
+# PyTorch is needed for the warm-up classifier and confident-example collection
+# (Sec. 3.2 of the paper). TensorFlow/Keras is needed for the binary-classifier
+# training module (Sec. 3.4 — Um-SSC and MCM). Both share the same GPU; we
+# disable cuDNN for PyTorch in scripts that mix the two frameworks.
+
+# Core scientific stack
+numpy>=1.21,<2.0
+scipy>=1.10
+scikit-learn>=1.1
+matplotlib>=3.5
+seaborn>=0.12
+tqdm>=4.50
+Pillow>=9.0
+
+# Warm-up classifier and confident-example collection (PyTorch path)
+torch==2.0.1
+torchvision==0.15.2
+
+# Binary-classifier training (TensorFlow/Keras path)
+# TF 2.13.x is the last release with native CUDA-11.8 GPU support;
+# pair it with the matching Keras 2.13.
+tensorflow[and-cuda]==2.13.1
+
+# MPE estimator (used inside the class-prior estimation module)
+liblinear-official==2.49.0
+
+# Confident-Learning baseline for the "Confident_Learning" CEC option
+cleanlab==2.6.0
